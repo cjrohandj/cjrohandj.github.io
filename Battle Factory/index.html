@@ -142,13 +142,14 @@
         </p>
         <p> To formalize the problem a bit, we can define the set of legal teams: \(\mathcal{T}\), and the set of legal policies \(\mathcal{P}\) which map game histories (all available data about the game) to action distributions. Its important to understand that a good policy is reused regardless of what team you are playing. We can now define a player's strategy as \(\sigma = (T,P)\), where \(T \in \mathcal{T}\), and \(P \in \mathcal{P}\).
         We can define the team metagame as a weighted set \(\mathfrak{M}_t = (\mathcal{M}_{\mathcal{T}}, \mu_t)\) where \(\mathcal{M}_{\mathcal{T}} \subseteq \mathcal{T}\) and \(\mu_t\) counts the number of times the legal team appears. A more complete model of the metagame would include policy distributions associated with teams, but we take the approximation
-        that all player policies will follow Kadabra4, a very competitive policy for the target format. With a separate set of teams, \(\mathcal{G}_{\mathcal{T}} \subseteq \mathcal{T}\), we can define the optimal team as the one that maximizes the expected win rate against the weighted set \(\mathfrak{M}_t)\.
+        that all player policies will follow Kadabra4, a very competitive policy for the target format. With a separate set of teams, \(\mathcal{G}_{\mathcal{T}} \subseteq \mathcal{T}\), we can define the optimal team as the one that maximizes the expected win rate against the weighted set \(\mathfrak{M}_t\).
         </p>
         <p>
         I believed in order to make good teams for competitive play, I would need two parts, the first being the actual generator, and the second being a ranker that compares two teams against each other, avoiding the need to simulate long, and fairly noisy pokemon battles. Making a general purpose game predictor from first principles about the game is extremely challenging. Previous projects like OU Scanalizer or Future Sight achieved less than 55% on a benchmark of frequently used OU teams with the Kadabra4 agent playing both sides. After a long period of architecture and feature exploration I was able to achieve 65% on the same benchmark with a novel architecture and team representation. I called it Anticipation. This required around 1,000,000 simulated pokemon battles.
         </p>
         <p>
         I needed to establish some preliminary data to train the generator on before advancing to self play. Unfortunately, full teams are not revealed on public replay data, the only data that was plentiful enough to use as a starting point. As a result, I used public data about move frequency to fill in the gaps for any pokemon in the replays. 
+        After training the generator on the initial teams, I started self play. Initially, I froze the transfomer and only updated the 
           <a class="pokemon-team"
    href="https://pokepast.es/4b82d064a41e3a7c"
    target="_blank" rel="noopener noreferrer">
